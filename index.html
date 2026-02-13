@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NK Creatives | Digital Experience</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 3D Background Canvas -->
+    <canvas id="webgl"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="assets/logo.png" alt="NK Creatives Logo" class="logo-img">
+            <span>NK CREATIVES</span>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" style="display:none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <a href="#contact" class="cta-button">Let's Talk</a>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay">
+        <button class="close-btn" onclick="toggleMenu()" aria-label="Close Menu">&times;</button>
+        <div class="nav-links-container">
+            <a href="#hero" class="nav-link" onclick="toggleMenu()">Home</a>
+            <a href="#about" class="nav-link" onclick="toggleMenu()">About Us</a>
+            <a href="#services" class="nav-link" onclick="toggleMenu()">Services</a>
+            <a href="#works" class="nav-link" onclick="toggleMenu()">Our Works</a>
+            <a href="#contact" class="nav-link" onclick="toggleMenu()">Contact</a>
+        </div>
+    </div>
+
+    <!-- Sidebar Dots Navigation -->
+    <div class="side-nav">
+        <div class="dot active" data-section="hero"></div>
+        <div class="dot" data-section="about"></div>
+        <div class="dot" data-section="services"></div>
+        <div class="dot" data-section="works"></div>
+        <div class="dot" data-section="contact"></div>
+    </div>
+
+    <!-- Social Links -->
+    <div class="social-links">
+        <a href="#" class="social-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+        </a>
+        <a href="#" class="social-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+        </a>
+        <a href="#" class="social-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                </path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero section" id="hero">
+            <div class="hero-left">
+                <ul class="services-list">
+                    <li onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Video
+                        Shooting</li>
+                    <li onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Reel Editing
+                    </li>
+                    <li onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Web
+                        Development</li>
+                    <li onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Social Media
+                        Mgmt</li>
+                    <li onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Post
+                        Designing</li>
+                </ul>
+            </div>
+
+            <div class="hero-center">
+                <h1 class="hero-title">
+                    <span class="line">NK</span>
+                    <span class="line accent">CREATIVES</span>
+                </h1>
+                <p class="hero-subtitle">Social Media Agency | Website Development<br>Reels & Content Creation | Shoots
+                    & Editing</p>
+
+                <div class="scroll-indicator"
+                    onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})"
+                    style="cursor: pointer;">
+                    <div class="mouse">
+                        <div class="wheel"></div>
+                    </div>
+                    <div class="arrow"></div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <!-- Spacer for layout -->
+            </div>
+        </section>
+
+        <!-- About / Why Choose Us Section -->
+        <section class="section about-section" id="about">
+            <div class="container">
+                <h2 class="section-title">About <span class="accent">Us</span></h2>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>Who We Are</h3>
+                        <p>NK Creatives is a premier Social Media Agency aimed at helping businesses grow their digital
+                            presence through strategic content and innovative design.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Our Mission</h3>
+                        <p>To provide high-quality video production, web development, and social media management that
+                            turns viewers into customers.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Why Choose Us</h3>
+                        <p>We don't just post; we create experiences. From cinematic reels to custom websites, we ensure
+                            your brand stands out.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Services Section -->
+        <section class="section services-section" id="services">
+            <div class="container">
+                <h2 class="section-title">Our <span class="accent">Services</span></h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <span class="service-num">01</span>
+                        <h3>Video Shooting & Editing</h3>
+                        <p>We produce high-quality, cinematic video content tailored for reels, TikToks, and brand
+                            storytelling. From concept and scripting to professional shooting and advanced
+                            post-production editing, we ensure every frame captures your audience's attention and
+                            communicates your brand's message effectively.</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-num">02</span>
+                        <h3>Website Development</h3>
+                        <p>We design and build modern, responsive, and SEO-optimized websites that serve as the perfect
+                            digital storefront for your business. Whether you need a simple landing page or a complex
+                            e-commerce platform, our custom solutions are built to convert visitors into loyal customers
+                            while looking stunning on all devices.</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-num">03</span>
+                        <h3>Social Media Designing</h3>
+                        <p>Stand out in the feed with our creative social media design services. We craft eye-catching
+                            graphics, carousels, stories, and banner ads that align perfectly with your brand identity.
+                            Our designs are optimized for engagement, ensuring your posts get the likes, shares, and
+                            comments they deserve.</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-num">04</span>
+                        <h3>Account Handling</h3>
+                        <p>Take the stress out of social media with our comprehensive account management. We handle
+                            everything from content scheduling and community engagement to analytics tracking and
+                            strategy adjustments. We act as your brand's voice, growing your following organically while
+                            you focus on running your business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Works / Portfolio Section -->
+        <section class="section works-section" id="works">
+            <div class="container">
+                <h2 class="section-title">Selected <span class="accent">Works</span></h2>
+                <div class="works-grid">
+                    <!-- Web designing -->
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('assets/web designing.png');"></div>
+                        <div class="work-info">
+                            <h4>Web Designing</h4>
+                            <p class="work-bio">Custom captivating websites that drive results.</p>
+                        </div>
+                    </div>
+                    <!-- Video shooting -->
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('assets/video shooting.jpeg');"></div>
+                        <div class="work-info">
+                            <h4>Video Shooting</h4>
+                            <p class="work-bio">High-quality filming for events and promotions.</p>
+                        </div>
+                    </div>
+                    <!-- Video editing -->
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('assets/video editing.jpeg');"></div>
+                        <div class="work-info">
+                            <h4>Video Editing</h4>
+                            <p class="work-bio">Professional editing to tell your story.</p>
+                        </div>
+                    </div>
+                    <!-- Social media posts designing -->
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('assets/posts design.png');"></div>
+                        <div class="work-info">
+                            <h4>Social Media Posts</h4>
+                            <p class="work-bio">Eye-catching graphics to boost engagement.</p>
+                        </div>
+                    </div>
+                    <!-- Social media account handling -->
+                    <div class="work-card">
+                        <div class="work-image" style="background-image: url('assets/account manage.jpeg');"></div>
+                        <div class="work-info">
+                            <h4>Account Handling</h4>
+                            <p class="work-bio">Strategic management for online growth.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <h2 class="section-title">Let's <span class="accent">Create</span></h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <p>Ready to elevate your brand? Contact us for a free consultation.</p>
+                        <ul class="contact-list">
+                            <li><strong>PHONE:</strong> +94 XX XXX XXXX</li>
+                            <li><strong>EMAIL:</strong> hello@nkcreatives.com</li>
+                            <li><strong>ADDRESS:</strong> Colombo, Sri Lanka</li>
+                        </ul>
+                        <div class="contact-socials">
+                            <a href="#" class="social-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                                    </path>
+                                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <textarea placeholder="Message" rows="5" required></textarea>
+                        <button type="submit" class="cta-button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
